@@ -1,0 +1,5 @@
+# OPTIONAL. Liquid Mist works fully without this.
+# Paste into the calendar-card-pro card config. now_color is a normal card option, no card-mod needed.
+# It is the only thing this snippet sets: the card writes --calendar-card-now-color as an inline style, so CSS cannot override it.
+# The event popover is rendered by Home Assistant's dialog manager outside the card, so card-mod cannot reach it. Evidence: docs/third-party-cards.md
+now_color: var(--primary-text-color)

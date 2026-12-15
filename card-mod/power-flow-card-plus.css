@@ -1,0 +1,15 @@
+ha-card {
+  --individual-left-bottom-color: var(--energy-grid-consumption-color);
+  --individual-left-top-color: var(--energy-gas-color);
+  --individual-right-top-color: var(--energy-grid-return-color);
+  --individual-right-bottom-color: var(--energy-battery-in-color);
+  --icon-individual-left-bottom-color: var(--energy-grid-consumption-color);
+  --icon-individual-left-top-color: var(--energy-gas-color);
+  --icon-individual-right-top-color: var(--energy-grid-return-color);
+  --icon-individual-right-bottom-color: var(--energy-battery-in-color);
+  --icon-individual-bottom-color: var(--energy-grid-consumption-color);
+  --icon-individual-top-color: var(--energy-gas-color);
+  --auxiliary-color: var(--energy-non-fossil-color);
+  --icon-auxiliary-color: var(--energy-non-fossil-color);
+  --greyed-out--line-color: var(--disabled-text-color);
+}

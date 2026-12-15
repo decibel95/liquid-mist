@@ -1,0 +1,26 @@
+ha-card .apexcharts-canvas.apexcharts-canvas {
+  --apexcharts-focus-color: var(--primary-text-color);
+  --apx-measure-up: var(--primary-text-color);
+  --apx-measure-down: var(--error-color);
+  --apx-measure-neutral: var(--secondary-text-color);
+  --apx-measure-guide: var(--disabled-text-color);
+  --apx-ink-card-bg: var(--card-background-color);
+  --apx-ink-card-fg: var(--primary-text-color);
+  --apx-ink-card-border: var(--divider-color);
+  --apx-ink-card-hover: var(--secondary-background-color);
+  --apx-ink-card-accent: var(--primary-color);
+}
+ha-card .apexcharts-wheel-hint span,
+ha-card .apexcharts-theme-dark .apexcharts-wheel-hint span {
+  --apx-wheel-hint-bg: var(--card-background-color);
+  --apx-wheel-hint-fg: var(--primary-text-color);
+}
+ha-card .apexcharts-tooltip.apexcharts-theme-dark {
+  --apx-tt-bg: var(--card-background-color);
+  --apx-tt-border: var(--divider-color);
+  --apx-tt-color: var(--primary-text-color);
+  --apx-tt-color-muted: var(--secondary-text-color);
+}
+ha-card .apexcharts-theme-dark .apexcharts-toolbar {
+  --apx-toolbar-bg: transparent;
+}

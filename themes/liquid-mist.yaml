@@ -1,0 +1,344 @@
+# Liquid Mist: a Home Assistant theme in the Liquid look (glass cards, one blur, one radius, one font).
+# Every value comes from liquid-core, the shared design values of Liquid Home and Liquid Climate.
+# The theme works fully on its own: card-mod is not needed (see card-mod/ for optional snippets).
+Liquid Mist:
+  # Mode independent frame and font
+  ha-card-backdrop-filter: "blur(30px) saturate(170%)"
+  ha-card-border-width: "1px"
+  ha-card-border-radius: "26px"
+  ha-badge-border-radius: "18px"
+  ha-font-family-body: "'Liquid Inter', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  ha-font-family-heading: "'Liquid Inter', 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif"
+  modes:
+    light:
+      # Frame, background and base colours
+      lovelace-background: "radial-gradient(ellipse 70% 55% at 12% 8%,rgba(90,176,255,.10),rgba(90,176,255,0) 70%),radial-gradient(ellipse 60% 50% at 88% 34%,rgba(255,148,71,.06),rgba(255,148,71,0) 70%),radial-gradient(ellipse 60% 50% at 88% 34%,rgba(250,204,21,.08),rgba(250,204,21,0) 70%),radial-gradient(ellipse 70% 50% at 30% 96%,rgba(64,211,200,.08),rgba(64,211,200,0) 70%),radial-gradient(ellipse 70% 50% at 30% 96%,rgba(250,204,21,.06),rgba(250,204,21,0) 70%),#e7e9ee"
+      ha-card-background: "rgba(248,249,252,.72)"
+      ha-card-border-color: "rgba(0,0,0,.1)"
+      ha-card-box-shadow: "inset 0 1px 0 rgba(255,255,255,.7), 0 20px 40px -20px rgba(0,0,0,.6)"
+      card-background-color: "#f9f9fb"
+      primary-background-color: "#e7e9ee"
+      secondary-background-color: "#f9f9fb"
+      rgb-card-background-color: "249, 249, 251"
+      primary-color: "#10141b"
+      accent-color: "#10141b"
+      rgb-primary-color: "16, 20, 27"
+      text-primary-color: "#ffffff"
+      primary-text-color: "#10141b"
+      rgb-primary-text-color: "16, 20, 27"
+      secondary-text-color: "rgba(16,20,27,.62)"
+      disabled-text-color: "rgba(16,20,27,.5)"
+      divider-color: "rgba(0,0,0,.1)"
+      error-color: "#dc2626"
+      warning-color: "#b45309"
+      success-color: "#64748b"
+      info-color: "#64748b"
+      # Energy dashboard colours
+      energy-solar-color: "#b45309"
+      energy-grid-consumption-color: "#64748b"
+      energy-grid-return-color: "#64748b"
+      energy-battery-in-color: "#64748b"
+      energy-battery-out-color: "#64748b"
+      energy-non-fossil-color: "#64748b"
+      energy-gas-color: "#64748b"
+      energy-heat-color: "#64748b"
+      energy-water-color: "#64748b"
+      # Switches: the on state uses the Mist primary (HA 2026.11 colours ha-switch with its own tokens)
+      ha-switch-checked-background-color: "var(--primary-color)"
+      ha-switch-checked-border-color: "var(--primary-color)"
+      ha-switch-checked-thumb-background-color: "var(--text-primary-color)"
+      ha-switch-checked-thumb-border-color: "var(--text-primary-color)"
+      # State colours (all 86 Home Assistant state variables)
+      # neutral
+      state-active-color: "#64748b"
+      state-alarm_control_panel-armed_away-color: "#64748b"
+      state-alarm_control_panel-armed_custom_bypass-color: "#64748b"
+      state-alarm_control_panel-armed_home-color: "#64748b"
+      state-alarm_control_panel-armed_night-color: "#64748b"
+      state-alarm_control_panel-armed_vacation-color: "#64748b"
+      # warn
+      state-alarm_control_panel-arming-color: "#b45309"
+      state-alarm_control_panel-disarming-color: "#b45309"
+      state-alarm_control_panel-pending-color: "#b45309"
+      # alert
+      state-alarm_control_panel-triggered-color: "#dc2626"
+      # warn
+      state-alert-off-color: "#b45309"
+      # alert
+      state-alert-on-color: "#dc2626"
+      # neutral
+      state-binary_sensor-active-color: "#64748b"
+      # alert
+      state-binary_sensor-battery-on-color: "#dc2626"
+      state-binary_sensor-carbon_monoxide-on-color: "#dc2626"
+      state-binary_sensor-gas-on-color: "#dc2626"
+      state-binary_sensor-glass_break-on-color: "#dc2626"
+      state-binary_sensor-heat-on-color: "#dc2626"
+      # warn
+      state-binary_sensor-lock-on-color: "#b45309"
+      # alert
+      state-binary_sensor-moisture-on-color: "#dc2626"
+      state-binary_sensor-problem-on-color: "#dc2626"
+      state-binary_sensor-safety-on-color: "#dc2626"
+      state-binary_sensor-smoke-on-color: "#dc2626"
+      state-binary_sensor-sound-on-color: "#dc2626"
+      state-binary_sensor-tamper-on-color: "#dc2626"
+      # climate auto
+      state-climate-auto-color: "#64748b"
+      # climate cool
+      state-climate-cool-color: "#64748b"
+      # climate dry
+      state-climate-dry-color: "#64748b"
+      # climate fan_only
+      state-climate-fan_only-color: "#64748b"
+      # climate heat
+      state-climate-heat-color: "#64748b"
+      # climate heat-cool
+      state-climate-heat-cool-color: "#64748b"
+      state-climate-heat_cool-color: "#64748b"
+      # neutral
+      state-cover-active-color: "#64748b"
+      state-device_tracker-active-color: "#64748b"
+      state-device_tracker-home-color: "#64748b"
+      state-fan-active-color: "#64748b"
+      state-humidifier-on-color: "#64748b"
+      # fg2
+      state-icon-color: "rgba(16,20,27,.62)"
+      # alert
+      state-icon-error-color: "#dc2626"
+      # fg2
+      state-inactive-color: "rgba(16,20,27,.62)"
+      # neutral
+      state-lawn_mower-active-color: "#64748b"
+      # alert
+      state-lawn_mower-error-color: "#dc2626"
+      # warn
+      state-light-active-color: "#b45309"
+      # alert
+      state-lock-jammed-color: "#dc2626"
+      # neutral
+      state-lock-locked-color: "#64748b"
+      state-lock-locking-color: "#64748b"
+      # warn
+      state-lock-open-color: "#b45309"
+      # neutral
+      state-lock-opening-color: "#64748b"
+      # warn
+      state-lock-unlocked-color: "#b45309"
+      # neutral
+      state-lock-unlocking-color: "#64748b"
+      state-media_player-active-color: "#64748b"
+      state-person-active-color: "#64748b"
+      state-person-home-color: "#64748b"
+      # alert
+      state-plant-active-color: "#dc2626"
+      # neutral
+      state-sensor-battery-high-color: "#64748b"
+      # alert
+      state-sensor-battery-low-color: "#dc2626"
+      # warn
+      state-sensor-battery-medium-color: "#b45309"
+      # alert
+      state-siren-active-color: "#dc2626"
+      # neutral
+      state-sun-above_horizon-color: "#64748b"
+      state-sun-below_horizon-color: "#64748b"
+      state-switch-active-color: "#64748b"
+      # unavailable
+      state-unavailable-color: "rgba(16,20,27,.5)"
+      # neutral
+      state-update-active-color: "#64748b"
+      state-vacuum-active-color: "#64748b"
+      # alert
+      state-vacuum-error-color: "#dc2626"
+      # neutral
+      state-valve-active-color: "#64748b"
+      state-water_heater-eco-color: "#64748b"
+      state-water_heater-electric-color: "#64748b"
+      state-water_heater-gas-color: "#64748b"
+      state-water_heater-heat_pump-color: "#64748b"
+      state-water_heater-high_demand-color: "#64748b"
+      state-water_heater-performance-color: "#64748b"
+      state-weather-clear_night-color: "#64748b"
+      state-weather-cloudy-color: "#64748b"
+      # alert
+      state-weather-exceptional-color: "#dc2626"
+      # neutral
+      state-weather-fog-color: "#64748b"
+      state-weather-hail-color: "#64748b"
+      state-weather-lightning-color: "#64748b"
+      state-weather-lightning_rainy-color: "#64748b"
+      state-weather-partlycloudy-color: "#64748b"
+      state-weather-pouring-color: "#64748b"
+      state-weather-rainy-color: "#64748b"
+      state-weather-snowy-color: "#64748b"
+      state-weather-snowy_rainy-color: "#64748b"
+      state-weather-sunny-color: "#64748b"
+      state-weather-windy-color: "#64748b"
+      state-weather-windy_variant-color: "#64748b"
+    dark:
+      # Frame, background and base colours
+      lovelace-background: "radial-gradient(ellipse 70% 55% at 12% 8%,rgba(90,176,255,.12),rgba(90,176,255,0) 70%),radial-gradient(ellipse 60% 50% at 88% 34%,rgba(248,113,113,.08),rgba(248,113,113,0) 70%),radial-gradient(ellipse 60% 50% at 88% 34%,rgba(169,156,255,.06),rgba(169,156,255,0) 70%),radial-gradient(ellipse 70% 50% at 30% 96%,rgba(64,211,200,.10),rgba(64,211,200,0) 70%),#0b0e14"
+      ha-card-background: "rgba(18,20,26,.78)"
+      ha-card-border-color: "rgba(255,255,255,.12)"
+      ha-card-box-shadow: "inset 0 1px 0 rgba(255,255,255,.22), 0 20px 40px -20px rgba(0,0,0,.6)"
+      card-background-color: "#121318"
+      primary-background-color: "#0b0e14"
+      secondary-background-color: "#121318"
+      rgb-card-background-color: "18, 19, 24"
+      primary-color: "#e9edf5"
+      accent-color: "#e9edf5"
+      rgb-primary-color: "233, 237, 245"
+      text-primary-color: "#10141b"
+      primary-text-color: "#f4f6fa"
+      rgb-primary-text-color: "244, 246, 250"
+      secondary-text-color: "rgba(235,240,248,.78)"
+      disabled-text-color: "rgba(244,246,250,.5)"
+      divider-color: "rgba(255,255,255,.09)"
+      error-color: "#f87171"
+      warning-color: "#facc15"
+      success-color: "#d5dce6"
+      info-color: "#d5dce6"
+      # Energy dashboard colours
+      energy-solar-color: "#facc15"
+      energy-grid-consumption-color: "#5ab0ff"
+      energy-grid-return-color: "#a99cff"
+      energy-battery-in-color: "#40d3c8"
+      energy-battery-out-color: "#40d3c8"
+      energy-non-fossil-color: "#d5dce6"
+      energy-gas-color: "#ff9447"
+      energy-heat-color: "#ff9447"
+      energy-water-color: "#5ab0ff"
+      # Switches: the on state uses the Mist primary (HA 2026.11 colours ha-switch with its own tokens)
+      ha-switch-checked-background-color: "var(--primary-color)"
+      ha-switch-checked-border-color: "var(--primary-color)"
+      ha-switch-checked-thumb-background-color: "var(--text-primary-color)"
+      ha-switch-checked-thumb-border-color: "var(--text-primary-color)"
+      # State colours (all 86 Home Assistant state variables)
+      # neutral
+      state-active-color: "#d5dce6"
+      state-alarm_control_panel-armed_away-color: "#d5dce6"
+      state-alarm_control_panel-armed_custom_bypass-color: "#d5dce6"
+      state-alarm_control_panel-armed_home-color: "#d5dce6"
+      state-alarm_control_panel-armed_night-color: "#d5dce6"
+      state-alarm_control_panel-armed_vacation-color: "#d5dce6"
+      # warn
+      state-alarm_control_panel-arming-color: "#facc15"
+      state-alarm_control_panel-disarming-color: "#facc15"
+      state-alarm_control_panel-pending-color: "#facc15"
+      # alert
+      state-alarm_control_panel-triggered-color: "#f87171"
+      # warn
+      state-alert-off-color: "#facc15"
+      # alert
+      state-alert-on-color: "#f87171"
+      # neutral
+      state-binary_sensor-active-color: "#d5dce6"
+      # alert
+      state-binary_sensor-battery-on-color: "#f87171"
+      state-binary_sensor-carbon_monoxide-on-color: "#f87171"
+      state-binary_sensor-gas-on-color: "#f87171"
+      state-binary_sensor-glass_break-on-color: "#f87171"
+      state-binary_sensor-heat-on-color: "#f87171"
+      # warn
+      state-binary_sensor-lock-on-color: "#facc15"
+      # alert
+      state-binary_sensor-moisture-on-color: "#f87171"
+      state-binary_sensor-problem-on-color: "#f87171"
+      state-binary_sensor-safety-on-color: "#f87171"
+      state-binary_sensor-smoke-on-color: "#f87171"
+      state-binary_sensor-sound-on-color: "#f87171"
+      state-binary_sensor-tamper-on-color: "#f87171"
+      # climate auto
+      state-climate-auto-color: "#a99cff"
+      # climate cool
+      state-climate-cool-color: "#5ab0ff"
+      # climate dry
+      state-climate-dry-color: "#40d3c8"
+      # climate fan_only
+      state-climate-fan_only-color: "#d5dce6"
+      # climate heat
+      state-climate-heat-color: "#ff9447"
+      # climate heat-cool
+      state-climate-heat-cool-color: "#a99cff"
+      state-climate-heat_cool-color: "#a99cff"
+      # neutral
+      state-cover-active-color: "#d5dce6"
+      state-device_tracker-active-color: "#d5dce6"
+      state-device_tracker-home-color: "#d5dce6"
+      state-fan-active-color: "#d5dce6"
+      state-humidifier-on-color: "#d5dce6"
+      # fg2
+      state-icon-color: "rgba(235,240,248,.78)"
+      # alert
+      state-icon-error-color: "#f87171"
+      # fg2
+      state-inactive-color: "rgba(235,240,248,.78)"
+      # neutral
+      state-lawn_mower-active-color: "#d5dce6"
+      # alert
+      state-lawn_mower-error-color: "#f87171"
+      # warn
+      state-light-active-color: "#facc15"
+      # alert
+      state-lock-jammed-color: "#f87171"
+      # neutral
+      state-lock-locked-color: "#d5dce6"
+      state-lock-locking-color: "#d5dce6"
+      # warn
+      state-lock-open-color: "#facc15"
+      # neutral
+      state-lock-opening-color: "#d5dce6"
+      # warn
+      state-lock-unlocked-color: "#facc15"
+      # neutral
+      state-lock-unlocking-color: "#d5dce6"
+      state-media_player-active-color: "#d5dce6"
+      state-person-active-color: "#d5dce6"
+      state-person-home-color: "#d5dce6"
+      # alert
+      state-plant-active-color: "#f87171"
+      # neutral
+      state-sensor-battery-high-color: "#d5dce6"
+      # alert
+      state-sensor-battery-low-color: "#f87171"
+      # warn
+      state-sensor-battery-medium-color: "#facc15"
+      # alert
+      state-siren-active-color: "#f87171"
+      # neutral
+      state-sun-above_horizon-color: "#d5dce6"
+      state-sun-below_horizon-color: "#d5dce6"
+      state-switch-active-color: "#d5dce6"
+      # unavailable
+      state-unavailable-color: "rgba(244,246,250,.5)"
+      # neutral
+      state-update-active-color: "#d5dce6"
+      state-vacuum-active-color: "#d5dce6"
+      # alert
+      state-vacuum-error-color: "#f87171"
+      # neutral
+      state-valve-active-color: "#d5dce6"
+      state-water_heater-eco-color: "#d5dce6"
+      state-water_heater-electric-color: "#d5dce6"
+      state-water_heater-gas-color: "#d5dce6"
+      state-water_heater-heat_pump-color: "#d5dce6"
+      state-water_heater-high_demand-color: "#d5dce6"
+      state-water_heater-performance-color: "#d5dce6"
+      state-weather-clear_night-color: "#d5dce6"
+      state-weather-cloudy-color: "#d5dce6"
+      # alert
+      state-weather-exceptional-color: "#f87171"
+      # neutral
+      state-weather-fog-color: "#d5dce6"
+      state-weather-hail-color: "#d5dce6"
+      state-weather-lightning-color: "#d5dce6"
+      state-weather-lightning_rainy-color: "#d5dce6"
+      state-weather-partlycloudy-color: "#d5dce6"
+      state-weather-pouring-color: "#d5dce6"
+      state-weather-rainy-color: "#d5dce6"
+      state-weather-snowy-color: "#d5dce6"
+      state-weather-snowy_rainy-color: "#d5dce6"
+      state-weather-sunny-color: "#d5dce6"
+      state-weather-windy-color: "#d5dce6"
+      state-weather-windy_variant-color: "#d5dce6"

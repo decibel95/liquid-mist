@@ -1,0 +1,44 @@
+# OPTIONAL. Liquid Mist works fully without this.
+# Paste into the apexcharts-card card config. color_list is a normal card option (no card-mod); card_mod is optional.
+# The card_mod part mirrors apexcharts-card.css. Evidence: docs/third-party-cards.md
+# Note: in light mode several series share slate (the Mist energy colours are one slate), so give series that must be told apart
+# a distinct stroke_dash or type.
+# Series colours: the card default is a built-in list of non-theme hex values.
+# Neutral first, theme variables only.
+color_list:
+  - var(--primary-color)
+  - var(--warning-color)
+  - var(--error-color)
+  - var(--energy-grid-consumption-color)
+  - var(--energy-battery-in-color)
+  - var(--energy-grid-return-color)
+  - var(--secondary-text-color)
+  - var(--energy-gas-color)
+card_mod:
+  style: |
+    ha-card .apexcharts-canvas.apexcharts-canvas {
+      --apexcharts-focus-color: var(--primary-text-color);
+      --apx-measure-up: var(--primary-text-color);
+      --apx-measure-down: var(--error-color);
+      --apx-measure-neutral: var(--secondary-text-color);
+      --apx-measure-guide: var(--disabled-text-color);
+      --apx-ink-card-bg: var(--card-background-color);
+      --apx-ink-card-fg: var(--primary-text-color);
+      --apx-ink-card-border: var(--divider-color);
+      --apx-ink-card-hover: var(--secondary-background-color);
+      --apx-ink-card-accent: var(--primary-color);
+    }
+    ha-card .apexcharts-wheel-hint span,
+    ha-card .apexcharts-theme-dark .apexcharts-wheel-hint span {
+      --apx-wheel-hint-bg: var(--card-background-color);
+      --apx-wheel-hint-fg: var(--primary-text-color);
+    }
+    ha-card .apexcharts-tooltip.apexcharts-theme-dark {
+      --apx-tt-bg: var(--card-background-color);
+      --apx-tt-border: var(--divider-color);
+      --apx-tt-color: var(--primary-text-color);
+      --apx-tt-color-muted: var(--secondary-text-color);
+    }
+    ha-card .apexcharts-theme-dark .apexcharts-toolbar {
+      --apx-toolbar-bg: transparent;
+    }
