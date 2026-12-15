@@ -20,7 +20,7 @@ Liquid Mist is listed in HACS. HACS is built into Home Assistant 2026.11 and lat
 ### Fallback A: HACS custom repository
 
 1. In HACS open the three dots, then **Custom repositories**.
-2. Add `https://github.com/OWNER/liquid-mist` <!-- OWNER is replaced with the real GitHub account when the repository is published -->
+2. Add `https://github.com/decibel95/liquid-mist`
 3. Choose the type **Theme** and press Add, then download **Liquid Mist**.
 
 ### Fallback B: manual
