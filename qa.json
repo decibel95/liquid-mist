@@ -1,0 +1,1 @@
+{"level": 0, "stack": "config", "test": null, "typecheck": null, "validate": "python3 scripts/validate.py --screenshots", "mutation": null, "notes": "Level 0: a config theme and docs. validate checks the theme values, resolved colours, contrast, generated docs, snippets and the dash rule."}

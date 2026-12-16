@@ -1,19 +1,20 @@
 # OPTIONAL. Liquid Mist works fully without this.
 # Paste into the power-flow-card-plus card config. card-mod is needed.
 # The card_mod part mirrors power-flow-card-plus.css. Evidence: docs/third-party-cards.md
+# The four extra devices use --liquid-mist-device-1 to 4 (orange, purple, turquoise, blue by default). Retune them in the theme.
 card_mod:
   style: |
     ha-card {
-      --individual-left-bottom-color: var(--energy-grid-consumption-color);
-      --individual-left-top-color: var(--energy-gas-color);
-      --individual-right-top-color: var(--energy-grid-return-color);
-      --individual-right-bottom-color: var(--energy-battery-in-color);
-      --icon-individual-left-bottom-color: var(--energy-grid-consumption-color);
-      --icon-individual-left-top-color: var(--energy-gas-color);
-      --icon-individual-right-top-color: var(--energy-grid-return-color);
-      --icon-individual-right-bottom-color: var(--energy-battery-in-color);
-      --icon-individual-bottom-color: var(--energy-grid-consumption-color);
-      --icon-individual-top-color: var(--energy-gas-color);
+      --individual-left-bottom-color: var(--liquid-mist-device-1);
+      --individual-left-top-color: var(--liquid-mist-device-2);
+      --individual-right-top-color: var(--liquid-mist-device-3);
+      --individual-right-bottom-color: var(--liquid-mist-device-4);
+      --icon-individual-left-bottom-color: var(--liquid-mist-device-1);
+      --icon-individual-left-top-color: var(--liquid-mist-device-2);
+      --icon-individual-right-top-color: var(--liquid-mist-device-3);
+      --icon-individual-right-bottom-color: var(--liquid-mist-device-4);
+      --icon-individual-bottom-color: var(--liquid-mist-device-1);
+      --icon-individual-top-color: var(--liquid-mist-device-2);
       --auxiliary-color: var(--energy-non-fossil-color);
       --icon-auxiliary-color: var(--energy-non-fossil-color);
       --greyed-out--line-color: var(--disabled-text-color);

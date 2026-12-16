@@ -1,19 +1,18 @@
 # OPTIONAL. Liquid Mist works fully without this.
 # Paste into the apexcharts-card card config. color_list is a normal card option (no card-mod); card_mod is optional.
 # The card_mod part mirrors apexcharts-card.css. Evidence: docs/third-party-cards.md
-# Note: in light mode several series share slate (the Mist energy colours are one slate), so give series that must be told apart
-# a distinct stroke_dash or type.
 # Series colours: the card default is a built-in list of non-theme hex values.
-# Neutral first, theme variables only.
+# These eight come from the Liquid Mist palette, in an order that keeps neighbouring series apart:
+# amber sits far from orange, and red comes last. For more than eight series, give each extra series a distinct stroke_dash.
 color_list:
-  - var(--primary-color)
-  - var(--warning-color)
-  - var(--error-color)
-  - var(--energy-grid-consumption-color)
-  - var(--energy-battery-in-color)
-  - var(--energy-grid-return-color)
-  - var(--secondary-text-color)
-  - var(--energy-gas-color)
+  - var(--liquid-mist-accent)
+  - var(--liquid-mist-blue)
+  - var(--liquid-mist-orange)
+  - var(--liquid-mist-turquoise)
+  - var(--liquid-mist-purple)
+  - var(--liquid-mist-warm)
+  - var(--liquid-mist-neutral)
+  - var(--liquid-mist-alert)
 card_mod:
   style: |
     ha-card .apexcharts-canvas.apexcharts-canvas {
