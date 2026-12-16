@@ -2,7 +2,7 @@
 
 Liquid Mist works fully without card-mod. This page lists what three popular cards draw that the theme variables do not reach, with the evidence found in the released bundles, and what the optional snippets in `card-mod/` change.
 
-Checked against calendar-card-pro 7.0.0, power-flow-card-plus 0.6.1 and apexcharts-card 3.0.0, live in Home Assistant 2026.11.2 (light and dark).
+Checked against calendar-card-pro 7.0.0, power-flow-card-plus 0.6.1 and apexcharts-card 3.0.0. Liquid Mist 1.1 was checked live in Home Assistant 2026.11.2, in light and dark mode.
 
 Rules for every snippet: only colour, background and border values set through CSS custom properties, and only values that resolve to Liquid Mist theme variables (`var(--primary-text-color)` and friends). Nothing is hidden, resized or disabled. Tooltips, toolbar and zoom menus, clicks, flow line animations and event links keep working. Each card has a `.yaml` snippet (paste into the card config) and a `.css` file with exactly the CSS inside it.
 
@@ -34,9 +34,11 @@ Not reached by the theme:
 | Auxiliary entity | `Oi="#a1887f"`, written as `--auxiliary-color` | A brown outside the palette |
 | Greyed out (unused) flow lines | `--greyed-out--line-color:#bdbdbd` | A fixed light grey that is visible on dark glass |
 
-What the snippet changes: on `ha-card` it sets the four individual colours and their `--icon-individual-*` twins to energy variables of the theme (grid consumption, gas, grid return, battery in), `--auxiliary-color` and its icon to `--energy-non-fossil-color`, and the greyed out lines to `--disabled-text-color`. The `--icon-individual-*` and `--icon-auxiliary-color` variables are set as well because the card resolves them on its host from the host values, so setting only the base variable would not reach the icons.
+What the snippet changes: on `ha-card` it sets the four individual colours and their `--icon-individual-*` twins to the theme device variables `--liquid-mist-device-1` to `--liquid-mist-device-4` (by default orange, purple, turquoise and blue, in the order of the card's own list: left bottom, left top, right top, right bottom), `--auxiliary-color` and its icon to `--energy-non-fossil-color`, and the greyed out lines to `--disabled-text-color`. The `--icon-individual-*` and `--icon-auxiliary-color` variables are set as well because the card resolves them on its host from the host values, so setting only the base variable would not reach the icons.
 
-Note: in light mode Mist uses one slate for most energy colours, so the four individual devices share a colour there. The animated flow dots and lines are not touched. Instead of card-mod you can also give each device its own `color:` in the card config.
+Small text: power-flow-card-plus draws its flow values (for example "100 W" on the grid ring and the battery values) as small text in the energy colours. In light mode blue (4.30), purple (4.20), turquoise (4.23), slate (4.35) and red (4.41) stay above 3:1 but below the 4.5:1 that WCAG asks for small text. Amber (4.59) and orange (6.30) pass 4.5:1. See docs/colours.md.
+
+Note: the four devices are distinct in light mode and in dark mode. To change one, change its `--liquid-mist-device-*` value in the theme (see Tune the colours in the README). The animated flow dots and lines are not touched. Instead of card-mod you can also give each device its own `color:` in the card config.
 
 ## apexcharts-card
 
@@ -55,7 +57,7 @@ Not reached by the theme:
 
 What the snippet changes:
 
-- `color_list` (a normal card option, no card-mod): `--primary-color` first (the neutral), then warning and error (so the first three series differ in light mode), then energy variables. In light mode Mist is deliberately close to one slate, so neighbouring series can look alike there: add `stroke_dash` or `type` per series if you need to tell them apart.
+- `color_list` (a normal card option, no card-mod): the eight palette colours in this order: accent, blue, orange, turquoise, purple, amber, neutral, red. The order keeps neighbouring series apart: amber sits far from orange, and red comes last, because red reads as an alarm. Two pairs stay close in hue: orange and amber in light mode, and accent (ink) and neutral (slate) in dark mode. If two such series cross often, give one of them a `stroke_dash`. For more than eight series, give each extra series a distinct `stroke_dash` (or a different `type`) so it can be told apart.
 - The card-mod CSS sets the custom properties listed above to theme variables. The selector `.apexcharts-canvas.apexcharts-canvas` is repeated on purpose, to beat the dark focus colour rule. The wheel hint has a second selector with `.apexcharts-theme-dark` because the card ships `.apexcharts-theme-dark .apexcharts-wheel-hint span`, which is more specific than the plain one. Only custom properties are set, so tooltips, the toolbar, zoom, pan and the menu keep their behaviour.
 
 ## Not changed on purpose
@@ -65,4 +67,4 @@ What the snippet changes:
 - The calendar-card-pro event popover (see above): it keeps the card's own popover look and no functionality is affected.
 - Anything the cards take from the theme already.
 
-The theme was tested live in Home Assistant 2026.11.2 (light and dark) with the built-in cards, calendar-card-pro 7.0.0, power-flow-card-plus 0.6.1 and apexcharts-card 3.0.0. The card-mod snippets were checked by injecting their CSS into the card shadow root, not with card-mod itself.
+Liquid Mist 1.1 was checked live in Home Assistant 2026.11.2 (light and dark) with the built-in cards, calendar-card-pro 7.0.0, power-flow-card-plus 0.6.1 (grid, solar, battery and four individual devices) and apexcharts-card 3.0.0 (eight series with the `color_list` of the snippet). The card-mod snippets were again checked by injecting their CSS into the card shadow roots, not with card-mod itself. The screenshots in `docs/screenshots` are from that run. The Home Assistant energy dashboard itself was not opened.
